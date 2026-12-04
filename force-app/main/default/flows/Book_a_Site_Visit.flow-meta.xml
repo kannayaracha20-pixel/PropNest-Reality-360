@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <actionCalls>
+        <name>Send_Buyer_Confirmation_Email</name>
+        <label>Send Buyer Confirmation Email</label>
+        <locationX>314</locationX>
+        <locationY>1706</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector><targetReference>Confirmation_Screen</targetReference></connector>
+        <faultConnector><targetReference>Confirmation_Screen</targetReference></faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>emailAddresses</name><value><elementReference>BuyerEmail</elementReference></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><elementReference>ConfirmationEmailSubject</elementReference></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><elementReference>ConfirmationEmailBody</elementReference></value></inputParameters>
+    </actionCalls>
+    <assignments>
+        <name>Add_Unit_Shown_Filtered</name>
+        <label>Add Unit Shown Filtered</label>
+        <locationX>270</locationX>
+        <locationY>1382</locationY>
+        <assignmentItems><assignToReference>UnitsShownCollection</assignToReference><operator>Add</operator><value><elementReference>CurrentUnitShown</elementReference></value></assignmentItems>
+        <connector><targetReference>Loop_Filtered_Units</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Add_Unit_Shown_All</name>
+        <label>Add Unit Shown All</label>
+        <locationX>666</locationX>
+        <locationY>1382</locationY>
+        <assignmentItems><assignToReference>UnitsShownCollection</assignToReference><operator>Add</operator><value><elementReference>CurrentUnitShown</elementReference></value></assignmentItems>
+        <connector><targetReference>Loop_All_Units</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Build_Unit_Shown_Filtered</name>
+        <label>Build Unit Shown Filtered</label>
+        <locationX>270</locationX>
+        <locationY>1274</locationY>
+        <assignmentItems><assignToReference>CurrentUnitShown.Site_Visit__c</assignToReference><operator>Assign</operator><value><elementReference>CreatedSiteVisitId</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>CurrentUnitShown.Unit__c</assignToReference><operator>Assign</operator><value><elementReference>Loop_Filtered_Units.Id</elementReference></value></assignmentItems>
+        <connector><targetReference>Add_Unit_Shown_Filtered</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Build_Unit_Shown_All</name>
+        <label>Build Unit Shown All</label>
+        <locationX>666</locationX>
+        <locationY>1274</locationY>
+        <assignmentItems><assignToReference>CurrentUnitShown.Site_Visit__c</assignToReference><operator>Assign</operator><value><elementReference>CreatedSiteVisitId</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>CurrentUnitShown.Unit__c</assignToReference><operator>Assign</operator><value><elementReference>Loop_All_Units.Id</elementReference></value></assignmentItems>
+        <connector><targetReference>Add_Unit_Shown_All</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Set_Context_From_Opp</name>
+        <label>Set Context From Opp</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <assignmentItems><assignToReference>ResolvedOppId</assignToReference><operator>Assign</operator><value><elementReference>Get_Opportunity_By_Id.Id</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>DefaultProjectId</assignToReference><operator>Assign</operator><value><elementReference>Get_Opportunity_By_Id.Project__c</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>PreferredConfig</assignToReference><operator>Assign</operator><value><elementReference>Get_Opportunity_By_Id.Preferred_Configuration__c</elementReference></value></assignmentItems>
+        <connector><targetReference>Get_Opp_Contact</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Set_Email_From_Contact</name>
+        <label>Set Email From Contact</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <assignmentItems><assignToReference>BuyerEmail</assignToReference><operator>Assign</operator><value><elementReference>Get_Opp_Contact.Email</elementReference></value></assignmentItems>
+        <connector><targetReference>Screen_1_Visit_Details</targetReference></connector>
+    </assignments>
+    <assignments>
+        <name>Set_Context_From_Mobile_Opp</name>
+        <label>Set Context From Mobile Opp</label>
+        <locationX>578</locationX>
+        <locationY>674</locationY>
+        <assignmentItems><assignToReference>ResolvedOppId</assignToReference><operator>Assign</operator><value><elementReference>Get_Opp_By_Contact_Account.Id</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>DefaultProjectId</assignToReference><operator>Assign</operator><value><elementReference>Get_Opp_By_Contact_Account.Project__c</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>PreferredConfig</assignToReference><operator>Assign</operator><value><elementReference>Get_Opp_By_Contact_Account.Preferred_Configuration__c</elementReference></value></assignmentItems>
+        <assignmentItems><assignToReference>BuyerEmail</assignToReference><operator>Assign</operator><value><elementReference>Get_Contact_By_Mobile.Email</elementReference></value></assignmentItems>
+        <connector><targetReference>Screen_1_Visit_Details</targetReference></connector>
+    </assignments>
+    <decisions>
+        <name>Check_Record_Id_Provided</name>
+        <label>Check Record Id Provided</label>
+        <locationX>446</locationX>
+        <locationY>134</locationY>
+        <defaultConnector><targetReference>Screen_0_Search_Buyer_Mobile</targetReference></defaultConnector>
+        <defaultConnectorLabel>Utility Bar (No recordId)</defaultConnectorLabel>
+        <rules>
+            <name>Has_Record_Id</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>recordId</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions>
+            <connector><targetReference>Get_Opportunity_By_Id</targetReference></connector>
+            <label>Has Record Id</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Found_Contact_By_Mobile</name>
+        <label>Found Contact By Mobile?</label>
+        <locationX>710</locationX>
+        <locationY>458</locationY>
+        <defaultConnector><targetReference>Friendly_Error_Screen</targetReference></defaultConnector>
+        <defaultConnectorLabel>Buyer Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Contact_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>Get_Contact_By_Mobile</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions>
+            <connector><targetReference>Get_Opp_By_Contact_Account</targetReference></connector>
+            <label>Contact Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Preferred_Config</name>
+        <label>Has Preferred Config?</label>
+        <locationX>446</locationX>
+        <locationY>890</locationY>
+        <defaultConnector><targetReference>Get_All_Available_Units</targetReference></defaultConnector>
+        <defaultConnectorLabel>No Preferred Config</defaultConnectorLabel>
+        <rules>
+            <name>Filter_By_Preferred_Config</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>PreferredConfig</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions>
+            <connector><targetReference>Get_Filtered_Available_Units</targetReference></connector>
+            <label>Filter By Preferred Config</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Buyer_Email</name>
+        <label>Has Buyer Email?</label>
+        <locationX>446</locationX>
+        <locationY>1598</locationY>
+        <defaultConnector><targetReference>Confirmation_Screen</targetReference></defaultConnector>
+        <defaultConnectorLabel>No Email</defaultConnectorLabel>
+        <rules>
+            <name>Send_Confirmation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions><leftValueReference>BuyerEmail</leftValueReference><operator>IsNull</operator><rightValue><booleanValue>false</booleanValue></rightValue></conditions>
+            <connector><targetReference>Send_Buyer_Confirmation_Email</targetReference></connector>
+            <label>Send Confirmation</label>
+        </rules>
+    </decisions>
+    <description>Story 3.3: Guided Screen Flow to book a Site Visit and shortlist up to 5 Available units from Opportunity Record Page or Utility Bar.</description>
+    <dynamicChoiceSets>
+        <name>EligibleProjectsChoiceSet</name>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <filterLogic>or</filterLogic>
+        <filters><field>Status__c</field><operator>EqualTo</operator><value><stringValue>Launched</stringValue></value></filters>
+        <filters><field>Status__c</field><operator>EqualTo</operator><value><stringValue>Under Construction</stringValue></value></filters>
+        <filters><field>Status__c</field><operator>EqualTo</operator><value><stringValue>Ready to Move</stringValue></value></filters>
+        <object>Project__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <name>ConfirmationEmailBody</name>
+        <dataType>String</dataType>
+        <expression>"Dear Buyer, your Site Visit (" &amp; {!Get_Created_Site_Visit.Name} &amp; ") is confirmed for " &amp; TEXT({!Visit_Date_Time}) &amp; ". Our Site Visit Coordinator will assist you with your shortlisted units."</expression>
+    </formulas>
+    <formulas>
+        <name>ConfirmationEmailSubject</name>
+        <dataType>String</dataType>
+        <expression>"PropNest Realty 360 - Site Visit Confirmed (" &amp; {!Get_Created_Site_Visit.Name} &amp; ")"</expression>
+    </formulas>
+    <label>Book a Site Visit</label>
+    <loops>
+        <name>Loop_Filtered_Units</name>
+        <label>Loop Filtered Units</label>
+        <locationX>182</locationX>
+        <locationY>1166</locationY>
+        <collectionReference>Units_Data_Table_Filtered.selectedRows</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector><targetReference>Build_Unit_Shown_Filtered</targetReference></nextValueConnector>
+        <noMoreValuesConnector><targetReference>Create_Units_Shown_Records</targetReference></noMoreValuesConnector>
+    </loops>
+    <loops>
+        <name>Loop_All_Units</name>
+        <label>Loop All Units</label>
+        <locationX>578</locationX>
+        <locationY>1166</locationY>
+        <collectionReference>Units_Data_Table.selectedRows</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector><targetReference>Build_Unit_Shown_All</targetReference></nextValueConnector>
+        <noMoreValuesConnector><targetReference>Create_Units_Shown_Records</targetReference></noMoreValuesConnector>
+    </loops>
+    <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Site_Visit_Filtered</name>
+        <label>Create Site Visit Filtered</label>
+        <locationX>182</locationX>
+        <locationY>1058</locationY>
+        <assignRecordIdToReference>CreatedSiteVisitId</assignRecordIdToReference>
+        <connector><targetReference>Loop_Filtered_Units</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <inputAssignments><field>Opportunity__c</field><value><elementReference>ResolvedOppId</elementReference></value></inputAssignments>
+        <inputAssignments><field>Pickup_Address__c</field><value><elementReference>Pickup_Address</elementReference></value></inputAssignments>
+        <inputAssignments><field>Pickup_Required__c</field><value><elementReference>Pickup_Required</elementReference></value></inputAssignments>
+        <inputAssignments><field>Project__c</field><value><elementReference>Selected_Project</elementReference></value></inputAssignments>
+        <inputAssignments><field>Status__c</field><value><stringValue>Scheduled</stringValue></value></inputAssignments>
+        <inputAssignments><field>Visit_Date_Time__c</field><value><elementReference>Visit_Date_Time</elementReference></value></inputAssignments>
+        <object>Site_Visit__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Site_Visit_All</name>
+        <label>Create Site Visit All</label>
+        <locationX>578</locationX>
+        <locationY>1058</locationY>
+        <assignRecordIdToReference>CreatedSiteVisitId</assignRecordIdToReference>
+        <connector><targetReference>Loop_All_Units</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <inputAssignments><field>Opportunity__c</field><value><elementReference>ResolvedOppId</elementReference></value></inputAssignments>
+        <inputAssignments><field>Pickup_Address__c</field><value><elementReference>Pickup_Address</elementReference></value></inputAssignments>
+        <inputAssignments><field>Pickup_Required__c</field><value><elementReference>Pickup_Required</elementReference></value></inputAssignments>
+        <inputAssignments><field>Project__c</field><value><elementReference>Selected_Project</elementReference></value></inputAssignments>
+        <inputAssignments><field>Status__c</field><value><stringValue>Scheduled</stringValue></value></inputAssignments>
+        <inputAssignments><field>Visit_Date_Time__c</field><value><elementReference>Visit_Date_Time</elementReference></value></inputAssignments>
+        <object>Site_Visit__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Units_Shown_Records</name>
+        <label>Create Units Shown Records</label>
+        <locationX>446</locationX>
+        <locationY>1490</locationY>
+        <connector><targetReference>Get_Created_Site_Visit</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <inputReference>UnitsShownCollection</inputReference>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_All_Available_Units</name>
+        <label>Get All Available Units</label>
+        <locationX>578</locationX>
+        <locationY>950</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Screen_2_Select_Units_All</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Project__c</field><operator>EqualTo</operator><value><elementReference>Selected_Project</elementReference></value></filters>
+        <filters><field>Status__c</field><operator>EqualTo</operator><value><stringValue>Available</stringValue></value></filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Unit__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Contact_By_Mobile</name>
+        <label>Get Contact By Mobile</label>
+        <locationX>710</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Found_Contact_By_Mobile</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>or</filterLogic>
+        <filters><field>MobilePhone</field><operator>EqualTo</operator><value><elementReference>Buyer_Mobile_Search</elementReference></value></filters>
+        <filters><field>Phone</field><operator>EqualTo</operator><value><elementReference>Buyer_Mobile_Search</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Created_Site_Visit</name>
+        <label>Get Created Site Visit</label>
+        <locationX>446</locationX>
+        <locationY>1544</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Has_Buyer_Email</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>CreatedSiteVisitId</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Site_Visit__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Filtered_Available_Units</name>
+        <label>Get Filtered Available Units</label>
+        <locationX>182</locationX>
+        <locationY>950</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Screen_2_Select_Units_Filtered</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Project__c</field><operator>EqualTo</operator><value><elementReference>Selected_Project</elementReference></value></filters>
+        <filters><field>Status__c</field><operator>EqualTo</operator><value><stringValue>Available</stringValue></value></filters>
+        <filters><field>Configuration__c</field><operator>EqualTo</operator><value><elementReference>PreferredConfig</elementReference></value></filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Unit__c</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Opp_By_Contact_Account</name>
+        <label>Get Opp By Contact Account</label>
+        <locationX>578</locationX>
+        <locationY>566</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Set_Context_From_Mobile_Opp</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters><field>AccountId</field><operator>EqualTo</operator><value><elementReference>Get_Contact_By_Mobile.AccountId</elementReference></value></filters>
+        <filters><field>IsClosed</field><operator>EqualTo</operator><value><booleanValue>false</booleanValue></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <sortField>CreatedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Opp_Contact</name>
+        <label>Get Opp Contact</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Set_Email_From_Contact</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters><field>AccountId</field><operator>EqualTo</operator><value><elementReference>Get_Opportunity_By_Id.AccountId</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Opportunity_By_Id</name>
+        <label>Get Opportunity By Id</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Set_Context_From_Opp</targetReference></connector>
+        <faultConnector><targetReference>Friendly_Error_Screen</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters><field>Id</field><operator>EqualTo</operator><value><elementReference>recordId</elementReference></value></filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Confirmation_Screen</name>
+        <label>Confirmation Screen</label>
+        <locationX>446</locationX>
+        <locationY>1814</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Confirmation_Banner</name>
+            <fieldText>&lt;p&gt;&lt;strong style="font-size: 16px; color: rgb(11, 130, 53);"&gt;Site Visit Booked Successfully!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Visit Number:&lt;/strong&gt; {!Get_Created_Site_Visit.Name}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Scheduled Date &amp;amp; Time:&lt;/strong&gt; {!Visit_Date_Time}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Status:&lt;/strong&gt; Scheduled&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Your shortlisted units have been attached to this Site Visit and a confirmation email has been sent to the buyer.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Friendly_Error_Screen</name>
+        <label>Friendly Error Screen</label>
+        <locationX>974</locationX>
+        <locationY>1058</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Friendly_Error_Text</name>
+            <fieldText>&lt;p&gt;&lt;strong style="font-size: 15px; color: rgb(186, 5, 23);"&gt;We couldn't complete your Site Visit booking right now.&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Please check that a matching Buyer Contact / Open Opportunity exists, that Available units exist for the selected Project, and try again. If the issue persists, contact your PropNest Salesforce Administrator.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_0_Search_Buyer_Mobile</name>
+        <label>Search Buyer by Mobile</label>
+        <locationX>710</locationX>
+        <locationY>242</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector><targetReference>Get_Contact_By_Mobile</targetReference></connector>
+        <fields>
+            <name>Search_Header</name>
+            <fieldText>&lt;p&gt;&lt;strong style="font-size: 15px;"&gt;Step 0: Find Buyer by Mobile Number&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Enter the buyer's registered mobile number to locate their active Opportunity before scheduling a site visit.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Buyer_Mobile_Search</name>
+            <dataType>String</dataType>
+            <fieldText>Buyer Mobile Number</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_1_Visit_Details</name>
+        <label>Screen 1: Visit Details</label>
+        <locationX>446</locationX>
+        <locationY>782</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector><targetReference>Has_Preferred_Config</targetReference></connector>
+        <fields>
+            <name>Selected_Project</name>
+            <choiceReferences>EligibleProjectsChoiceSet</choiceReferences>
+            <dataType>String</dataType>
+            <defaultValue><elementReference>DefaultProjectId</elementReference></defaultValue>
+            <fieldText>Select Project (Launched, Under Construction, or Ready to Move)</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Visit_Date_Time</name>
+            <dataType>DateTime</dataType>
+            <fieldText>Visit Date &amp; Time (09:00 to 18:00, future date/time only)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>Visit Date &amp; Time must be in the future and scheduled between 09:00 and 18:00.</errorMessage>
+                <formulaExpression>{!Visit_Date_Time} &gt; NOW() &amp;&amp; VALUE(MID(TEXT({!Visit_Date_Time}), 12, 2)) &gt;= 3 &amp;&amp; VALUE(MID(TEXT({!Visit_Date_Time}), 12, 2)) &lt;= 13</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Pickup_Required</name>
+            <dataType>Boolean</dataType>
+            <defaultValue><booleanValue>false</booleanValue></defaultValue>
+            <fieldText>Pickup Required?</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Pickup_Address</name>
+            <dataType>String</dataType>
+            <fieldText>Pickup Address</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions><leftValueReference>Pickup_Required</leftValueReference><operator>EqualTo</operator><rightValue><booleanValue>true</booleanValue></rightValue></conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_2_Select_Units_All</name>
+        <label>Screen 2: Shortlist Units</label>
+        <locationX>578</locationX>
+        <locationY>1004</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector><targetReference>Create_Site_Visit_All</targetReference></connector>
+        <fields>
+            <name>Units_Data_Table</name>
+            <dataTypeMappings><typeName>T</typeName><typeValue>Unit__c</typeValue></dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters><name>label</name><value><stringValue>Available Units (Select up to 5 to shortlist)</stringValue></value></inputParameters>
+            <inputParameters><name>selectionMode</name><value><stringValue>MULTI_SELECT</stringValue></value></inputParameters>
+            <inputParameters><name>minRowSelection</name><value><numberValue>1.0</numberValue></value></inputParameters>
+            <inputParameters><name>maxRowSelection</name><value><numberValue>5.0</numberValue></value></inputParameters>
+            <inputParameters><name>tableData</name><value><elementReference>Get_All_Available_Units</elementReference></value></inputParameters>
+            <inputParameters><name>columns</name><value><stringValue>[{"apiName":"Name","guid":"c1","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":0,"label":"Unit Name","type":"text"},{"apiName":"Unit_Code__c","guid":"c2","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":1,"label":"Unit Code","type":"text"},{"apiName":"Tower__c","guid":"c3","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":2,"label":"Tower","type":"text"},{"apiName":"Configuration__c","guid":"c4","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":3,"label":"Configuration","type":"text"},{"apiName":"Facing__c","guid":"c5","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":4,"label":"Facing","type":"text"},{"apiName":"List_Price__c","guid":"c6","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":5,"label":"List Price","type":"currency"}]</stringValue></value></inputParameters>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_2_Select_Units_Filtered</name>
+        <label>Screen 2: Shortlist Preferred Units</label>
+        <locationX>182</locationX>
+        <locationY>1004</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector><targetReference>Create_Site_Visit_Filtered</targetReference></connector>
+        <fields>
+            <name>Units_Data_Table_Filtered</name>
+            <dataTypeMappings><typeName>T</typeName><typeValue>Unit__c</typeValue></dataTypeMappings>
+            <extensionName>flowruntime:datatable</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters><name>label</name><value><stringValue>Available Units Matching Preferred Configuration (Select up to 5)</stringValue></value></inputParameters>
+            <inputParameters><name>selectionMode</name><value><stringValue>MULTI_SELECT</stringValue></value></inputParameters>
+            <inputParameters><name>minRowSelection</name><value><numberValue>1.0</numberValue></value></inputParameters>
+            <inputParameters><name>maxRowSelection</name><value><numberValue>5.0</numberValue></value></inputParameters>
+            <inputParameters><name>tableData</name><value><elementReference>Get_Filtered_Available_Units</elementReference></value></inputParameters>
+            <inputParameters><name>columns</name><value><stringValue>[{"apiName":"Name","guid":"c1","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":0,"label":"Unit Name","type":"text"},{"apiName":"Unit_Code__c","guid":"c2","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":1,"label":"Unit Code","type":"text"},{"apiName":"Tower__c","guid":"c3","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":2,"label":"Tower","type":"text"},{"apiName":"Configuration__c","guid":"c4","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":3,"label":"Configuration","type":"text"},{"apiName":"Facing__c","guid":"c5","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":4,"label":"Facing","type":"text"},{"apiName":"List_Price__c","guid":"c6","editable":false,"hasCustomHeaderLabel":false,"customHeaderLabel":"","wrapText":true,"order":5,"label":"List Price","type":"currency"}]</stringValue></value></inputParameters>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Check_Record_Id_Provided</targetReference></connector>
+    </start>
+    <status>Active</status>
+    <variables><name>BuyerEmail</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables>
+    <variables><name>CreatedSiteVisitId</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables>
+    <variables><name>CurrentUnitShown</name><dataType>SObject</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput><objectType>Units_Shown__c</objectType></variables>
+    <variables><name>DefaultProjectId</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables>
+    <variables><name>PreferredConfig</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables>
+    <variables><name>recordId</name><dataType>String</dataType><isCollection>false</isCollection><isInput>true</isInput><isOutput>false</isOutput></variables>
+    <variables><name>ResolvedOppId</name><dataType>String</dataType><isCollection>false</isCollection><isInput>false</isInput><isOutput>false</isOutput></variables>
+    <variables><name>UnitsShownCollection</name><dataType>SObject</dataType><isCollection>true</isCollection><isInput>false</isInput><isOutput>false</isOutput><objectType>Units_Shown__c</objectType></variables>
+</Flow>

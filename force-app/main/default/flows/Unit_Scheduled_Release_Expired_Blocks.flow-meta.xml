@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <actionCalls>
+        <name>Send_Fault_Email</name>
+        <label>Send Fault Email</label>
+        <locationX>308</locationX>
+        <locationY>468</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>emailAddresses</name><value><stringValue>racha.murali@propnest360.com</stringValue></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>Flow Fault: Unit - Scheduled - Release Expired Blocks</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><elementReference>$Flow.FaultMessage</elementReference></value></inputParameters>
+    </actionCalls>
+    <decisions>
+        <name>Is_Block_Expired</name>
+        <label>Is Block Expired?</label>
+        <locationX>176</locationX>
+        <locationY>252</locationY>
+        <defaultConnectorLabel>Still Active Block</defaultConnectorLabel>
+        <rules>
+            <name>Block_Expired</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Blocked_Until__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>false</booleanValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Blocked_Until__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue><elementReference>$Flow.CurrentDateTime</elementReference></rightValue>
+            </conditions>
+            <connector><targetReference>Release_Unit_To_Available</targetReference></connector>
+            <label>Block Expired</label>
+        </rules>
+    </decisions>
+    <description>Story 3.4: Daily scheduled flow that releases Blocked units back to Available once Blocked_Until__c has passed.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>NullDateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>NULL</expression>
+    </formulas>
+    <label>Unit - Scheduled - Release Expired Blocks</label>
+    <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Release_Unit_To_Available</name>
+        <label>Release Unit To Available</label>
+        <locationX>50</locationX>
+        <locationY>360</locationY>
+        <faultConnector><targetReference>Send_Fault_Email</targetReference></faultConnector>
+        <inputAssignments>
+            <field>Blocked_Until__c</field>
+            <value><elementReference>NullDateTime</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value><stringValue>Available</stringValue></value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Is_Block_Expired</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Blocked</stringValue></value>
+        </filters>
+        <object>Unit__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-05</startDate>
+            <startTime>01:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

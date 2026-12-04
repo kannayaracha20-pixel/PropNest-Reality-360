@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>false</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Owner</field>
+        <field>Project__c</field>
+        <field>Unit__c</field>
+        <field>Amount</field>
+        <field>Discount__c</field>
+        <field>Final_Price__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>true</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>testusera.49524@propnest360.com</name>
+                <type>user</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <label>Sales Manager Discount Approval</label>
+        <name>Sales_Manager_Discount_Approval</name>
+    </approvalStep>
+    <description>Deactivated 1-step approval process superseded by Opportunity_Discount_MultiStep_Approval.</description>
+    <enableMobileDeviceAccess>true</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>Opportunity.Discount__c</field>
+            <operation>greaterThan</operation>
+            <value>5</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Discount__c</field>
+            <operation>lessOrEqual</operation>
+            <value>15</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.Discount_Approved__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Opp_Set_Discount_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <label>Opportunity Discount Approval</label>
+    <processOrder>2</processOrder>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

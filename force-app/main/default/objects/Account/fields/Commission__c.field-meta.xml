@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Commission__c</fullName>
+    <description>Channel partner brokerage commission percentage.</description>
+    <inlineHelpText>Channel partner brokerage commission percentage.</inlineHelpText>
+    <label>Commission %</label>
+    <precision>7</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Percent</type>
+</CustomField>

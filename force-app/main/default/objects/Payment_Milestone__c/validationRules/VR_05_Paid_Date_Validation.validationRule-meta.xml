@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_05_Paid_Date_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp;
+ISPICKVAL(Status__c, "Paid") &amp;&amp;
+(
+    ISBLANK(Paid_Date__c) ||
+    (!ISBLANK(Opportunity__r.Booking_Date__c) &amp;&amp; Paid_Date__c &lt; Opportunity__r.Booking_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Paid_Date__c</errorDisplayField>
+    <errorMessage>VR-05: Paid Date is required when Status is Paid and cannot be earlier than the Opportunity's Booking Date.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_01_Require_Unit_And_Booking_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT($Permission.Bypass_Validation) &amp;&amp;
+(
+    ISPICKVAL(StageName, "Booking") ||
+    ISPICKVAL(StageName, "Agreement Signed") ||
+    ISPICKVAL(StageName, "Closed Won")
+) &amp;&amp;
+(ISBLANK(Unit__c) || ISBLANK(Booking_Date__c))</errorConditionFormula>
+    <errorDisplayField>Unit__c</errorDisplayField>
+    <errorMessage>VR-01: Unit and Booking Date are required when Opportunity Stage is Booking or later.</errorMessage>
+</ValidationRule>
