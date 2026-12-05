@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>High_Value_Opportunity_Finance_Review</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>High Value Opportunity Finance Review</label>
+        <sharedTo>
+            <group>Finance_Review</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>High_Value_Deal__c</field>
+            <operation>equals</operation>
+            <value>true</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

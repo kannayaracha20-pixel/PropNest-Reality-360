@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fully_Paid__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checked once 100% of payment milestones are paid.</description>
+    <inlineHelpText>Checked once 100% of payment milestones are paid.</inlineHelpText>
+    <label>Fully Paid</label>
+    <type>Checkbox</type>
+</CustomField>

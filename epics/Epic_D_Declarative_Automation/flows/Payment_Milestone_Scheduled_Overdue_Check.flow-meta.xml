@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <actionCalls>
+        <name>Send_Fault_Email</name>
+        <label>Send Fault Email</label>
+        <locationX>308</locationX>
+        <locationY>576</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters><name>emailAddresses</name><value><stringValue>racha.murali@propnest360.com</stringValue></value></inputParameters>
+        <inputParameters><name>emailSubject</name><value><stringValue>Flow Fault: Payment Milestone - Scheduled - Overdue Check</stringValue></value></inputParameters>
+        <inputParameters><name>emailBody</name><value><elementReference>$Flow.FaultMessage</elementReference></value></inputParameters>
+    </actionCalls>
+    <decisions>
+        <name>Is_Milestone_Past_Due</name>
+        <label>Is Milestone Past Due?</label>
+        <locationX>176</locationX>
+        <locationY>252</locationY>
+        <defaultConnectorLabel>Not Yet Due</defaultConnectorLabel>
+        <rules>
+            <name>Past_Due</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Due_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue><booleanValue>false</booleanValue></rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Due_Date__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue><elementReference>$Flow.CurrentDate</elementReference></rightValue>
+            </conditions>
+            <connector><targetReference>Mark_Milestone_Overdue</targetReference></connector>
+            <label>Past Due</label>
+        </rules>
+    </decisions>
+    <description>Story 3.4: Daily scheduled flow that marks Pending Payment Milestones past Due_Date__c as Overdue and creates a follow-up Task.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>FollowUpDueDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 1</expression>
+    </formulas>
+    <label>Payment Milestone - Scheduled - Overdue Check</label>
+    <processMetadataValues><name>BuilderType</name><value><stringValue>LightningFlowBuilder</stringValue></value></processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Overdue_Followup_Task</name>
+        <label>Create Overdue Followup Task</label>
+        <locationX>50</locationX>
+        <locationY>468</locationY>
+        <faultConnector><targetReference>Send_Fault_Email</targetReference></faultConnector>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value><elementReference>FollowUpDueDate</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value><elementReference>$Record.Opportunity__r.OwnerId</elementReference></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value><stringValue>High</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value><stringValue>Not Started</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value><stringValue>Follow up on overdue payment milestone</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value><elementReference>$Record.Opportunity__c</elementReference></value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>Mark_Milestone_Overdue</name>
+        <label>Mark Milestone Overdue</label>
+        <locationX>50</locationX>
+        <locationY>360</locationY>
+        <connector><targetReference>Create_Overdue_Followup_Task</targetReference></connector>
+        <faultConnector><targetReference>Send_Fault_Email</targetReference></faultConnector>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value><stringValue>Overdue</stringValue></value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Is_Milestone_Past_Due</targetReference></connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Pending</stringValue></value>
+        </filters>
+        <object>Payment_Milestone__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-12-05</startDate>
+            <startTime>08:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

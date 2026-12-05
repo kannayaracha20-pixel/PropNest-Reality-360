@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Story 4.2: On/off switches to bypass Apex triggers during bulk data loads.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>PropNest Trigger Settings</label>
+    <visibility>Public</visibility>
+</CustomObject>

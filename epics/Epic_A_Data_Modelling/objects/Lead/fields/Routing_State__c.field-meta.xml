@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Routing_State__c</fullName>
+    <description>Target sales state or NRI desk for lead assignment.</description>
+    <inlineHelpText>Target sales state or NRI desk for lead assignment.</inlineHelpText>
+    <label>Routing State</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Maharashtra</fullName><default>false</default><label>Maharashtra</label></value>
+            <value><fullName>Karnataka</fullName><default>false</default><label>Karnataka</label></value>
+            <value><fullName>Telangana</fullName><default>false</default><label>Telangana</label></value>
+            <value><fullName>NRI Desk</fullName><default>false</default><label>NRI Desk</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
