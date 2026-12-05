@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>Project__c.Units__r$Unit_Code__c</field></columns>
+    <columns><field>Project__c.Units__r$Tower__c</field></columns>
+    <columns><field>Project__c.Units__r$Configuration__c</field></columns>
+    <columns><aggregateTypes>Sum</aggregateTypes><field>Project__c.Units__r$Carpet_Area_in_sq_ft__c</field></columns>
+    <columns><aggregateTypes>Sum</aggregateTypes><field>Project__c.Units__r$List_Price__c</field></columns>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Project__c$Name</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Project__c.Units__r$Status__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>Unit Inventory Absorption by Project</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>Projects_with_Units__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter><dateColumn>Project__c$CreatedDate</dateColumn><interval>INTERVAL_CUSTOM</interval></timeFrameFilter>
+</Report>

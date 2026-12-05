@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Project__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Projects with child Unit inventory records for absorption and pricing analytics.</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>Units__r</relationship>
+    </join>
+    <label>Projects with Units</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>Project__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>CreatedDate</field><table>Project__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Status__c</field><table>Project__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Total_Units__c</field><table>Project__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Available_Units__c</field><table>Project__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Sold_Units__c</field><table>Project__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Percent_Sold__c</field><table>Project__c</table></columns>
+        <masterLabel>Projects</masterLabel>
+    </sections>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Unit_Code__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Tower__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Floor__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Configuration__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Facing__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Status__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Carpet_Area_in_sq_ft__c</field><table>Project__c.Units__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>List_Price__c</field><table>Project__c.Units__r</table></columns>
+        <masterLabel>Units</masterLabel>
+    </sections>
+</ReportType>
