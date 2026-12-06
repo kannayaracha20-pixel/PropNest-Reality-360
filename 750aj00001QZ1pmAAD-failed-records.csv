@@ -1,2 +1,0 @@
-"sf__Id","sf__Error",RERA_Registration_Number__c,Name,Country__c,State__c,Status__c,Base_Rate_per_Sq_Ft__c,Floor_Rise_per_Sq_Ft__c
-"","INVALID_OR_NULL_FOR_RESTRICTED_PICKLIST:Status: bad value for restricted picklist field: New Launch:Status__c --","P52100048912","PropNest Crestwood Residences","India","Maharashtra","New Launch","7200.0","45.0"
