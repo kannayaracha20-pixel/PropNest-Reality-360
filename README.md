@@ -8,19 +8,22 @@
 
 ## Project Links
 
-- 📄 **Project Documentation:**
-  - [Solution Design Document (12-Section SDD & Technical Q&A)](docs/Solution_Design_Document.md)
-  - [UAT Test Script (10-Case UAT Matrix)](docs/UAT_Test_Script_10_Cases.md)
+- 📄 **Project Documentation:** [PropNest Realty 360 — Complete Project Documentation (Google Doc)](https://docs.google.com/document/d/1MDv4R2GesYgO60miQMOuPajaBC8-GwfE9A57VEHKrIo/edit?usp=sharing)
 - 🎥 **Project Demo:** [Watch PropNest Realty 360 End-to-End Video Walkthrough](https://drive.google.com/file/d/1xKZbFHV6hsQeb7MnQUSsdUKdjtChAsYB/view?usp=sharing)
 - 💻 **GitHub Repository:** [github.com/kannayaracha20-pixel/PropNest-Reality-360](https://github.com/kannayaracha20-pixel/PropNest-Reality-360)
+- 📐 **Technical References:** [Solution Design Document (12-Section SDD)](docs/Solution_Design_Document.md) | [UAT Test Script (10-Case UAT Matrix)](docs/UAT_Test_Script_10_Cases.md)
+
+---
+
+## About PropNest Realty 360
+
+**PropNest Realty 360** is a hands-on, end-to-end residential real estate CRM platform engineered natively inside **Salesforce Sales Cloud** to replace disconnected spreadsheets with a unified, RERA-compliant property, sales, site visit, and collections lifecycle. Configured and validated directly inside the Salesforce Developer Org (`racha.murali@propnest360.com`), it empowers real estate developers, channel partners, and sales teams to manage every stage of the property lifecycle—from initial buyer inquiry and site tour scheduling to real-time inventory selection, dynamic unit pricing, concurrency-safe booking, and automated payment collections—within a single source of truth.
 
 ---
 
 ## Description
 
-**PropNest Realty 360** is a hands-on, end-to-end residential real estate CRM solution built natively inside **Salesforce Sales Cloud** to replace fragmented spreadsheets with a unified, RERA-compliant property, sales, site visit, and collections lifecycle. Configured and tested directly within the Salesforce Developer Org (`racha.murali@propnest360.com`), the platform brings together custom relational data modeling, declarative automation, Strategy-pattern Apex business logic, interactive Lightning Web Components, role-based security, and executive analytics into a single cohesive application.
-
-Designed for real estate developers, channel partners, and internal sales teams, this hands-on implementation covers every operational stage from initial lead capture and regional queue assignment through site visit scheduling, real-time inventory selection, dynamic unit pricing, concurrency-safe booking, staggered payment milestone tracking, and leadership reporting:
+To eliminate manual inventory tracking errors, duplicate unit bookings, and fragmented payment follow-ups across real estate operations, **PropNest Realty 360** delivers six core functional pillars built using Salesforce declarative tools, Apex, and Lightning Web Components:
 
 ### RERA-Compliant Property & Inventory Architecture (`Project__c` & `Unit__c`)
 Built a normalized master-detail data model connecting Projects, Units, Leads, Opportunities, Site Visits, Units Shown, and Payment Milestones with real-time roll-up summary metrics for total, available, and sold inventory. Enforced data quality and RERA compliance through custom record types (`Direct Sale` and `Channel Partner Sale`) and five active validation rules (`VR_01`–`VR_05`) covering project-unit matching, booking dates, phone formatting, and discount governance.
